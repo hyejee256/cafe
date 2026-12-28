@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로스터리 하루 한잔 · PC 미리보기</title>
+  <style>
+    html, body { margin: 0; background: #fcf8f0; }
+    .viewport { overflow: hidden; margin-inline: auto; }
+    iframe { display: block; width: 1280px; border: 0; transform-origin: top left; }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <iframe src="index.html#reservation-title" title="로스터리 하루 한잔 PC 화면"></iframe>
+  </div>
+  <script>
+    const viewport = document.querySelector(".viewport");
+    const frame = document.querySelector("iframe");
+
+    function fitPreview() {
+      const width = Math.min(document.documentElement.clientWidth, 1280);
+      const scale = width / 1280;
+      const height = window.innerHeight;
+      viewport.style.width = width + "px";
+      viewport.style.height = height + "px";
+      frame.style.height = Math.round(height / scale) + "px";
+      frame.style.transform = "scale(" + scale + ")";
+    }
+
+    window.addEventListener("resize", fitPreview);
+    fitPreview();
+  </script>
+</body>
+</html>
